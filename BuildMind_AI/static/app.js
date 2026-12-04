@@ -24,3 +24,4 @@
  saveBtn.addEventListener('click',async()=>{if(!currentPlan){notify('Generate a plan first.');return}saveBtn.disabled=true;const body=new URLSearchParams({_csrf:window.BUILDMIND_CSRF,payload:JSON.stringify(currentPayload),plan:JSON.stringify(currentPlan)});if(savedId)body.set('project_id',savedId);try{const r=await fetch('/save-project',{method:'POST',body,headers:{'X-CSRF-Token':window.BUILDMIND_CSRF}});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Could not save project.');savedId=d.id;pdfBtn.disabled=false;notify(d.message); }catch(e){notify(e.message)}finally{saveBtn.disabled=false}});
  pdfBtn.addEventListener('click',()=>{if(savedId)window.location.href=`/project/${savedId}/report`;else notify('Save this project before downloading its report.')});
 })();
+
